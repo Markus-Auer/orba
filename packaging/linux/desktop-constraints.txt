@@ -1,0 +1,7 @@
+# Native Ubuntu 22.04 x86_64 CPython 3.11 build baseline.
+# Full resolved versions are captured in requirements-build.txt for each build.
+PySide6==6.11.0
+PySide6_Essentials==6.11.0
+PySide6_Addons==6.11.0
+shiboken6==6.11.0
+Pillow==12.2.0

@@ -1,0 +1,10 @@
+# Native Windows CPython 3.11 x64 candidate baseline; see README.md, Gate A.
+# Install torch/torchvision first from https://download.pytorch.org/whl/cu128.
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+hydra-core==1.3.2
+omegaconf==2.3.0
+# SAM-2's version alone does not identify its source. The build preflight also
+# requires the non-editable official archive for this immutable revision:
+# 2b90b9f5ceec907a1c18123530e92e794ad901a4
+SAM-2==1.0

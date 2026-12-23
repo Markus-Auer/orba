@@ -1,0 +1,9 @@
+# Install torch/torchvision from https://download.pytorch.org/whl/cu128 first.
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+hydra-core==1.3.2
+omegaconf==2.3.0
+Pillow==12.2.0
+# Non-editable official archive, revision checked in the build preflight:
+# 2b90b9f5ceec907a1c18123530e92e794ad901a4
+SAM-2==1.0

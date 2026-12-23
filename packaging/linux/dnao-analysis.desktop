@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=ORBA
+Comment=Register AFM images and review DNA origami segmentation candidates
+Exec=dnao-analysis
+TryExec=dnao-analysis
+Icon=dnao-analysis
+Terminal=false
+Categories=Science;Education;ImageProcessing;
+StartupNotify=false
