@@ -56,10 +56,15 @@ Analysis" (normally HKCU\Software\DNA Origami Analysis\DNA Origami Analysis).
 There is no purge option. Installation never opens or migrates databases.
 Unrelated files outside managed resource folders are left in place.
 
-ORBA is licensed under Apache-2.0. The ORBA license and dependency notices
-are installed under licenses/ for the desktop and server/licenses/ for the
-SAM server. Qt/PySide6 components retain their upstream license terms, including
-the LGPL where applicable. See licenses/Qt/ for the upstream license texts.
+ORBA-authored software and documentation are licensed under the Creative
+Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0),
+to the extent the authors hold the necessary licensing rights. The complete
+license is installed at licenses/ORBA/LICENSE for the desktop and
+server/licenses/ORBA/LICENSE for the SAM server. Dependency notices accompany
+each runtime. Recipients retain the rights granted by the upstream licenses
+of third-party components. Qt/PySide6 components retain their upstream license
+terms, including the LGPL where applicable. See licenses/Qt/ for the upstream
+license texts.
 
 Meta's official SAM 2 repository identifies its checkpoints as Apache 2.0:
 https://github.com/facebookresearch/sam2#license

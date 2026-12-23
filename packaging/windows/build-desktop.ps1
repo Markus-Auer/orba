@@ -58,13 +58,10 @@ package = importlib.util.find_spec('orba')
 expected = root / 'src' / 'orba' / '__init__.py'
 if package is None or package.origin is None or Path(package.origin).resolve() != expected:
     raise SystemExit('Install this checkout with python -m pip install -e ".[desktop,test,packaging]".')
-project_version = metadata.version(project['name'])
-if project_version != project['version']:
-    raise SystemExit('Installed project metadata is stale; reinstall this checkout.')
-
 sys.path.insert(0, str(root / 'packaging'))
-from orba_license_notices import collect_license_files
+from orba_license_notices import collect_license_files, validate_project_metadata
 
+validate_project_metadata(project)
 license_files = collect_license_files(
     root, project['dependencies'] + project['optional-dependencies']['desktop']
     + project['optional-dependencies']['packaging'],
@@ -78,7 +75,7 @@ print(json.dumps({
     'platform': sys.platform,
     'windows_version': platform.version(),
     'architecture': platform.machine(),
-    'project_version': project_version,
+    'project_version': project['version'],
     'packaging_tools': tools,
     'variant': sys.argv[2],
     'license_files': license_files,

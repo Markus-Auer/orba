@@ -7,7 +7,7 @@ name = "orba"
 version = "0.5.0"
 description = "ORBA scientific software for DNA origami analysis in AFM images"
 readme = "README.md"
-license = "Apache-2.0"
+license = "CC-BY-NC-4.0"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
 requires-python = ">=3.11"
 dependencies = [

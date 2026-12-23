@@ -46,6 +46,7 @@ def bundles(tmp_path, linux_tools):
         (bundle / "_internal/fixture.txt").write_text("runtime fixture")
         (bundle / "licenses/ORBA").mkdir(parents=True)
         shutil.copy2(ROOT / "LICENSE", bundle / "licenses/ORBA/LICENSE")
+        shutil.copy2(ROOT / "THIRD_PARTY_NOTICES.md", bundle / "licenses/ORBA/THIRD_PARTY_NOTICES.md")
         if component == "sam":
             (bundle / "licenses/SAM-2").mkdir()
             (bundle / "licenses/SAM-2/LICENSE").write_text("SAM2 license fixture")
@@ -149,10 +150,14 @@ def test_complete_package_dependencies_layout_modes_and_input_preservation(linux
     assert json.loads((installed / "server/models/defaults.json").read_text())["model_config"] == tools.DEFAULT_CONFIG
     assert (installed / "server/_internal/fixture-link").is_symlink()
     license_bytes = (ROOT / "LICENSE").read_bytes()
+    notice_bytes = (ROOT / "THIRD_PARTY_NOTICES.md").read_bytes()
     for component in ("dnao-desktop", "dnao-sam-server", "dnao-sam-model", "dnao-analysis"):
         assert (extracted / "usr/share/doc" / component / "LICENSE").read_bytes() == license_bytes
+        assert (extracted / "usr/share/doc" / component / "THIRD_PARTY_NOTICES.md").read_bytes() == notice_bytes
+        assert "CC-BY-NC-4.0" in (extracted / "usr/share/doc" / component / "copyright").read_text()
     for bundle in (installed, installed / "server"):
         assert (bundle / "licenses/ORBA/LICENSE").read_bytes() == license_bytes
+        assert (bundle / "licenses/ORBA/THIRD_PARTY_NOTICES.md").read_bytes() == notice_bytes
     assert (extracted / "usr/share/doc/dnao-sam-model/licenses/SAM-2/LICENSE").read_text() == "SAM2 license fixture"
     assert os.access(extracted / "usr/bin/dnao-analysis", os.X_OK)
     assert (extracted / "usr/share/applications/dnao-analysis.desktop").is_file()
@@ -186,7 +191,21 @@ def test_oversized_runtime_becomes_dependent_cuda_package(linux_tools, bundles, 
     link = destination / "opt/dnao-analysis/server/_internal/libcublas.so.12"
     assert link.is_symlink() and link.read_bytes() == cuda.read_bytes()
     assert (destination / "usr/share/doc/dnao-sam-cuda/LICENSE").read_bytes() == (ROOT / "LICENSE").read_bytes()
+    assert "CC-BY-NC-4.0" in (destination / "usr/share/doc/dnao-sam-cuda/copyright").read_text()
     assert (destination / "usr/share/doc/dnao-sam-cuda/licenses/SAM-2/LICENSE").read_text() == "SAM2 license fixture"
+
+
+@pytest.mark.parametrize("filename,match", [
+    ("LICENSE", "incorrect ORBA license"),
+    ("THIRD_PARTY_NOTICES.md", "incorrect ORBA third-party notice"),
+])
+def test_stale_notices_rejected_even_with_matching_inventory(linux_tools, bundles, filename, match):
+    _, deb = linux_tools
+    (bundles["sam"] / "licenses/ORBA" / filename).write_text("outdated licensing text")
+    bundles["refresh"]()
+    with pytest.raises(ValueError, match=match):
+        assemble(deb, bundles)
+    assert not bundles["output"].exists()
 
 
 @pytest.mark.parametrize("defect", ["tampered", "version", "model", "symlink", "audit", "source"])

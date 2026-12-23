@@ -884,7 +884,8 @@ compilation or source tests establish runtime behavior.
 
 ### Licenses and runtime prerequisites
 
-ORBA is licensed under Apache-2.0. Both native bundles include the unchanged
+ORBA-authored software and documentation are licensed under CC BY-NC 4.0
+(`CC-BY-NC-4.0`). Both native bundles include the complete
 [ORBA license](../../LICENSE) at `licenses/ORBA/LICENSE`, the CPython license,
 and available license files from installed runtime and transitive dependencies.
 The installer includes the desktop and server notice directories with their
@@ -896,6 +897,11 @@ requires the applicable upstream notices, corresponding source availability and
 user library replacement rights under LGPL, or appropriate alternative terms.
 Check the exact Qt modules, including plugins, for their licensing terms. See
 [Qt's LGPL obligations](https://www.qt.io/development/open-source-lgpl-obligations).
+Review the bundled OpenCV/FFmpeg and numerical-library dependencies for any
+LGPL, GPL with runtime exceptions, or other source and redistribution obligations.
+Preserve the MPL-2.0 terms and source availability for any covered certifi files.
+Any GPL-covered combined work requiring licensing as a whole under the GPL
+would conflict with ORBA's non-commercial restriction.
 Verify PyTorch/torchvision notices and redistribution terms for each bundled
 NVIDIA CUDA component using its matching [NVIDIA license](https://docs.nvidia.com/cuda/eula/index.html).
 
@@ -903,7 +909,11 @@ The pinned [SAM2 README](https://github.com/facebookresearch/sam2/blob/2b90b9f5c
 identifies its checkpoints as Apache 2.0 licensed. Preserve the accompanying SAM2
 notices and record the origin and hash of the actual checkpoint. SAM3 is externally
 provisioned under [Meta's SAM License](https://github.com/facebookresearch/sam3/blob/main/LICENSE).
-All third-party components retain their upstream terms. Collected notices are one
+The ORBA license applies to ORBA-authored material for which the authors hold
+the necessary rights. All third-party components retain their upstream terms
+and recipients retain the rights granted by those licenses. Reinstall this
+checkout in each build environment before producing new bundles so that the
+installed project license metadata is current. Collected notices are one
 part of binary redistribution review; assess any additional component-specific
 notices and source obligations for the final artifacts.
 

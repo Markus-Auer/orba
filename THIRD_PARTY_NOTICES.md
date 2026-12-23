@@ -1,6 +1,6 @@
 # Third-party licensing notice
 
-ORBA's original software is distributed under the [Apache License 2.0](LICENSE). Third-party software, models and checkpoints remain governed by their respective upstream license terms.
+ORBA-authored software and documentation are distributed under the [Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)](LICENSE), to the extent the authors hold the necessary licensing rights. Third-party software, models, checkpoints and assets remain governed by their respective upstream license terms. ORBA's non-commercial licensing terms apply to its own licensed material and leave all rights granted by those upstream licenses intact.
 
 ## Segment Anything 2 (SAM2)
 

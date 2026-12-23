@@ -189,15 +189,14 @@ def preflight(component: str, checkpoint: Path | None) -> dict:
     expected = ROOT / "src/orba/__init__.py"
     if spec is None or spec.origin is None or Path(spec.origin).resolve() != expected:
         raise ValueError("Install this checkout editable in the selected build environment.")
-    if metadata.version(project["name"]) != project["version"]:
-        raise ValueError("Installed application metadata is stale; reinstall this checkout.")
+    sys.path.insert(0, str(ROOT / "packaging"))
+    from orba_license_notices import collect_license_files, validate_project_metadata
+
+    validate_project_metadata(project)
     for tool in ("ldd", "readelf", "objdump", "dpkg-query"):
         if shutil.which(tool) is None:
             raise ValueError(f"Missing build prerequisite: {tool}")
     run([sys.executable, "-m", "pip", "check"])
-    sys.path.insert(0, str(ROOT / "packaging"))
-    from orba_license_notices import collect_license_files
-
     record = {
         **host, "component": component, "architecture": "x86_64", "platform": "linux",
         "python_version": sys.version, "python_executable": sys.executable,

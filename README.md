@@ -1,6 +1,6 @@
 # ORBA – Origami Binding Site Analysis
 
-ORBA is an interactive scientific software tool for analysing protein binding-site occupancy on DNA origami nanostructures in atomic force microscopy (AFM) images. It combines AI-assisted segmentation, automatic alignment and protein detection with interactive corrections and quantitative analysis.
+ORBA is an interactive, source-available scientific software tool for analysing protein binding-site occupancy on DNA origami nanostructures in atomic force microscopy (AFM) images. It combines AI-assisted segmentation, automatic alignment and protein detection with interactive corrections and quantitative analysis.
 
 ## Analysis workflow
 
@@ -117,6 +117,6 @@ Final publication and DOI details will be added when available.
 
 ## License and acknowledgements
 
-ORBA is released under the [Apache License 2.0](LICENSE), permitting commercial and non-commercial use under its terms.
+ORBA-authored software and documentation are released under the [Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)](LICENSE), to the extent the authors hold the necessary licensing rights. The license permits sharing and adaptation for non-commercial purposes under its terms, including attribution. Commercial use requiring permission under copyright or similar rights requires separate authorization from the relevant rights holders.
 
-ORBA acknowledges Meta's Segment Anything 2 and Segment Anything 3 models. SAM2 and independently obtained SAM3 components retain their respective upstream licenses. See the [third-party licensing notice](THIRD_PARTY_NOTICES.md).
+Third-party software, models, checkpoints and assets retain their respective license terms. ORBA acknowledges Meta's Segment Anything 2 and Segment Anything 3 models. SAM2 remains under the Apache License 2.0, and independently obtained SAM3 components remain subject to Meta's SAM License. See the [third-party licensing notice](THIRD_PARTY_NOTICES.md).

@@ -124,11 +124,13 @@ def validate_inputs(root: Path, desktop: Path, server: Path, desktop_info: Path,
         license_file = bundle / "licenses/ORBA/LICENSE"
         require_file(license_file)
         if license_file.read_bytes() != (root / "LICENSE").read_bytes():
-            raise ValueError(f"ORBA license differs from the checkout: {license_file}")
+            raise ValueError(f"ORBA license differs from the checkout: {license_file}; "
+                             "rebuild the bundle with the current license")
         notice_file = bundle / "licenses/ORBA/THIRD_PARTY_NOTICES.md"
         require_file(notice_file)
         if notice_file.read_bytes() != (root / "THIRD_PARTY_NOTICES.md").read_bytes():
-            raise ValueError(f"Third-party notice differs from the checkout: {notice_file}")
+            raise ValueError(f"Third-party notice differs from the checkout: {notice_file}; "
+                             "rebuild the bundle with the current notice")
     check_executable(desktop / "DNAO-Analysis.exe", 2)
     check_executable(server / "dnao-sam-server.exe", 3)
     migrations = desktop / "_internal/orba/infrastructure/migrations"

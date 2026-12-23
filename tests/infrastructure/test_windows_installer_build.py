@@ -106,6 +106,22 @@ def test_accepted_artifacts_and_existing_sam_record_need_no_rebuild(helper, inpu
     assert {item["destination"] for item in payload if item["destination"].endswith("licenses/ORBA/LICENSE")} == {
         "licenses/ORBA/LICENSE", "server/licenses/ORBA/LICENSE",
     }
+    assert {item["destination"] for item in payload if item["destination"].endswith("licenses/ORBA/THIRD_PARTY_NOTICES.md")} == {
+        "licenses/ORBA/THIRD_PARTY_NOTICES.md", "server/licenses/ORBA/THIRD_PARTY_NOTICES.md",
+    }
+    assert (inputs[2] / "licenses/SAM-2/LICENSE").read_text() == "Apache fixture"
+
+
+@pytest.mark.parametrize("index,filename,match", [
+    (1, "LICENSE", "ORBA license differs"),
+    (2, "LICENSE", "ORBA license differs"),
+    (1, "THIRD_PARTY_NOTICES.md", "Third-party notice differs"),
+    (2, "THIRD_PARTY_NOTICES.md", "Third-party notice differs"),
+])
+def test_rejects_stale_licensing_text(helper, inputs, index, filename, match):
+    (inputs[index] / "licenses/ORBA" / filename).write_text("outdated licensing text")
+    with pytest.raises(ValueError, match=match):
+        helper.validate_inputs(*inputs)
 
 
 @pytest.mark.parametrize("index,key,value", [

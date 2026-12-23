@@ -109,8 +109,10 @@ def preflight(root: Path, checkpoint: str | None, config: str | None) -> dict:
     expected = root / "src/orba/__init__.py"
     if package is None or package.origin is None or Path(package.origin).resolve() != expected:
         raise ValueError('Install this checkout with python -m pip install -e ".[packaging]".')
-    if metadata.version(project["name"]) != project["version"]:
-        raise ValueError("Installed project metadata is stale; reinstall this checkout.")
+    sys.path.insert(0, str(root / "packaging"))
+    from orba_license_notices import collect_license_files, validate_project_metadata
+
+    validate_project_metadata(project)
     for name in ("fastapi", "uvicorn", "numpy", "cv2", "PIL"):
         import_module(name)
 
@@ -204,9 +206,6 @@ def preflight(root: Path, checkpoint: str | None, config: str | None) -> dict:
          "capability": torch.cuda.get_device_capability(index)}
         for index in range(torch.cuda.device_count())
     ] if cuda_available else []
-    sys.path.insert(0, str(root / "packaging"))
-    from orba_license_notices import collect_license_files
-
     license_files = collect_license_files(
         root, list(versions), python_license=Path(sys.base_prefix) / "LICENSE.txt",
     )

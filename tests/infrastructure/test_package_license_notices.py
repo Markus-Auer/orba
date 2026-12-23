@@ -1,18 +1,49 @@
 """Portable checks of the license collection used by the native build wrappers."""
 import importlib.util
+import tomllib
+from email.message import Message
 from pathlib import Path, PurePosixPath
 from types import SimpleNamespace
+
+import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_collects_project_runtime_and_transitive_notices(tmp_path, monkeypatch):
+@pytest.fixture
+def helper():
     spec = importlib.util.spec_from_file_location(
         "orba_license_notices", ROOT / "packaging/orba_license_notices.py",
     )
     helper = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(helper)
+    return helper
+
+
+@pytest.mark.parametrize("license_expression,license_files,valid", [
+    ("CC-BY-NC-4.0", ["LICENSE", "THIRD_PARTY_NOTICES.md"], True),
+    ("Apache-2.0", ["LICENSE", "THIRD_PARTY_NOTICES.md"], False),
+    ("CC-BY-NC-4.0", ["LICENSE"], False),
+])
+def test_native_preflight_license_metadata(helper, monkeypatch, license_expression, license_files, valid):
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    assert project["license"] == "CC-BY-NC-4.0"
+    assert set(project["license-files"]) == {"LICENSE", "THIRD_PARTY_NOTICES.md"}
+    installed = Message()
+    installed["Version"] = project["version"]
+    installed["License-Expression"] = license_expression
+    for filename in license_files:
+        installed["License-File"] = filename
+    monkeypatch.setattr(helper.metadata, "metadata", lambda name: installed)
+    if valid:
+        helper.validate_project_metadata(project)
+    else:
+        with pytest.raises(ValueError, match="license metadata is stale"):
+            helper.validate_project_metadata(project)
+
+
+def test_collects_project_runtime_and_transitive_notices(helper, tmp_path, monkeypatch):
     python_license = tmp_path / "python-license.txt"
     python_license.write_text("Python license fixture")
     distributions = {}
@@ -37,6 +68,8 @@ def test_collects_project_runtime_and_transitive_notices(tmp_path, monkeypatch):
     notices = helper.collect_license_files(ROOT, ["QtFixture"], python_license=python_license, desktop=True)
     paths = {notice["destination"]: Path(notice["source"]) for notice in notices}
     assert paths["licenses/ORBA/LICENSE"].read_bytes() == (ROOT / "LICENSE").read_bytes()
+    assert paths["licenses/ORBA/LICENSE"].read_text(encoding="utf-8").startswith(
+        "Attribution-NonCommercial 4.0 International\n")
     assert paths["licenses/ORBA/THIRD_PARTY_NOTICES.md"].read_bytes() == (ROOT / "THIRD_PARTY_NOTICES.md").read_bytes()
     assert paths["licenses/Python/LICENSE.txt"] == python_license
     assert paths["licenses/Qt/LGPL-3.0-only.txt"].is_file()

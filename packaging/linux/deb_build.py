@@ -39,6 +39,9 @@ def checked_record(bundle: Path, record_path: Path, component: str) -> tuple[dic
     license_file = bundle / "licenses/ORBA/LICENSE"
     if not license_file.is_file() or license_file.read_bytes() != (ROOT / "LICENSE").read_bytes():
         raise ValueError(f"Missing or incorrect ORBA license in bundle: {bundle}")
+    notice_file = bundle / "licenses/ORBA/THIRD_PARTY_NOTICES.md"
+    if not notice_file.is_file() or notice_file.read_bytes() != (ROOT / "THIRD_PARTY_NOTICES.md").read_bytes():
+        raise ValueError(f"Missing or incorrect ORBA third-party notice in bundle: {bundle}")
     if not record.get("inventory") or inventory(bundle) != record["inventory"]:
         raise ValueError(f"Bundle differs from its audited build record: {bundle}")
     for entry in record["inventory"]:
@@ -102,7 +105,9 @@ def documentation(root: Path, name: str, version: str) -> None:
     shutil.copy2(ROOT / "LICENSE", directory / "LICENSE")
     shutil.copy2(ROOT / "THIRD_PARTY_NOTICES.md", directory / "THIRD_PARTY_NOTICES.md")
     (directory / "copyright").write_text(
-        "ORBA is licensed under Apache-2.0. See the accompanying LICENSE file.\n"
+        "ORBA-authored software and documentation are licensed under CC-BY-NC-4.0\n"
+        "to the extent the authors hold the necessary licensing rights.\n"
+        "See the accompanying LICENSE file.\n"
         "Third-party notices are installed under /opt/dnao-analysis/licenses and\n"
         "/opt/dnao-analysis/server/licenses. SAM2 model notices accompany its runtime.\n"
         "Separate model and CUDA packages also carry the SAM runtime notices.\n"

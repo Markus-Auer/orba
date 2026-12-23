@@ -6,6 +6,15 @@ from pathlib import Path
 NOTICE_PREFIXES = ("LICENSE", "LICENCE", "NOTICE", "COPYING", "COPYRIGHT", "AUTHORS")
 
 
+def validate_project_metadata(project: dict) -> None:
+    """Require installed ORBA metadata to match the checkout before freezing."""
+    installed = metadata.metadata(project["name"])
+    if (installed["Version"] != project["version"]
+            or installed.get("License-Expression") != project["license"]
+            or set(installed.get_all("License-File", [])) != set(project["license-files"])):
+        raise ValueError("Installed project version or license metadata is stale; reinstall this checkout.")
+
+
 def collect_license_files(root: Path, declarations: list[str], *,
                           python_license: Path, desktop: bool = False) -> list[dict]:
     from packaging.requirements import Requirement
@@ -17,6 +26,8 @@ def collect_license_files(root: Path, declarations: list[str], *,
             raise ValueError(f"Missing license notice: {source}")
         files.append({"source": str(source.resolve()), "destination": destination})
 
+    # Use the current checkout's complete ORBA license and scope notice.
+    # Dependency notices below retain their own paths and upstream contents.
     add(root / "LICENSE", "licenses/ORBA/LICENSE")
     add(root / "THIRD_PARTY_NOTICES.md", "licenses/ORBA/THIRD_PARTY_NOTICES.md")
     add(python_license, "licenses/Python/LICENSE.txt")

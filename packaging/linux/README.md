@@ -277,7 +277,8 @@ the desktop; `/usr/bin/dnao-sam-server` forwards all arguments to the server.
 
 ### Licenses and redistribution
 
-ORBA is licensed under Apache-2.0. Both runtime bundles include the unchanged
+ORBA-authored software and documentation are licensed under CC BY-NC 4.0
+(`CC-BY-NC-4.0`). Both runtime bundles include the complete
 [ORBA license](../../LICENSE) at `licenses/ORBA/LICENSE`, the CPython license,
 and available notices from installed dependencies. Desktop bundles also include
 upstream Qt for Python LGPL and GPL license texts. Every Debian package includes
@@ -287,12 +288,21 @@ packages also carry the SAM runtime's notice collection.
 Review the actual binary contents before distribution. Confirm Qt/PySide6 module
 licenses, corresponding source availability, library replacement rights and
 additional notices under [Qt's LGPL obligations](https://www.qt.io/development/open-source-lgpl-obligations).
+Review the bundled OpenCV/FFmpeg and numerical-library dependencies for any
+LGPL, GPL with runtime exceptions, or other source and redistribution obligations.
+Preserve the MPL-2.0 terms and source availability for any covered certifi files.
+Any GPL-covered combined work requiring licensing as a whole under the GPL
+would conflict with ORBA's non-commercial restriction.
 Check the applicable licenses for PyTorch and each bundled CUDA component using
 [NVIDIA's license information](https://docs.nvidia.com/cuda/eula/index.html).
 The official [SAM2 checkpoint license](https://github.com/facebookresearch/sam2/blob/2b90b9f5ceec907a1c18123530e92e794ad901a4/README.md#license)
 is Apache 2.0; retain the upstream notices and actual model provenance. SAM3 is
 provisioned separately under [Meta's SAM License](https://github.com/facebookresearch/sam3/blob/main/LICENSE).
 Third-party components retain their respective upstream terms.
+The ORBA license applies to ORBA-authored material for which the authors hold
+the necessary rights. Recipients retain the rights granted by each third-party
+license. Reinstall this checkout in each build environment before producing
+new bundles so that the installed project license metadata is current.
 
 
 No database, settings or writable runtime state live under `/opt`. Existing
